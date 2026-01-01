@@ -53,9 +53,12 @@ async function connectToWhatsApp() {
 
     sock = makeWASocket({
         auth: state,
-        logger: pino({ level: 'debug' }),
+        logger: pino({ level: 'info' }),
         markOnlineOnConnect: true,
-        printQRInTerminal: false,
+        printQRInTerminal: true, // Also print QR in terminal as backup
+        connectTimeoutMs: 60000,
+        defaultQueryTimeoutMs: 60000,
+        retryRequestDelayMs: 500,
     });
 
     sock.ev.on('connection.update', async (update: any) => {
